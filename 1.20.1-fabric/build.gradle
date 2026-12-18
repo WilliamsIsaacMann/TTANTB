@@ -8,7 +8,7 @@ base { archivesName = "ttantb-1.20.1-fabric" }
 repositories { }
 
 loom {
-    mods { "betterleafdrops" { sourceSet sourceSets.main } }
+    mods { "ttantb" { sourceSet sourceSets.main } }
 }
 
 dependencies {
