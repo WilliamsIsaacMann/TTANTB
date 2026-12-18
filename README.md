@@ -1,73 +1,52 @@
-# Better Leaf Drops
+# Things That Are Near Fire Turn Black
 
-Control exactly what leaves drop in Minecraft. Scale the vanilla stick, apple and
-sapling drops up or down, or define per-leaf rules for which leaves can drop what.
-With the default config nothing changes - leaves drop exactly like vanilla, only
-more or less when you ask for it.
+Blocks near fire slowly turn black from smoke, and fade back once the fire is gone.
+**Status: unfinished** - kept for later; see "Remaining work" below.
 
-**CurseForge: https://www.curseforge.com/minecraft/mc-mods/better-leaf-drops**
+## What it does
 
-## Supported versions
+- Every block position keeps a smoke level that rises while fire is nearby and decays after.
+- The block's pixels are darkened up to `max_darkening_percent` (default 70%).
+- Almost fully burnt blocks are ~70% grey; a fully burnt block renders black.
+- Config (`config/ttantb.json`): `enabled`, `max_darkening_percent`, `fire_radius`,
+  `rise_per_second`, `decay_per_second`, `refresh_interval_ms`.
 
-| Minecraft | Loaders |
+## Variant status
+
+One Gradle project per loader/version. The CI matrix lists only implemented variants.
+
+| Variant | Status |
 |---|---|
-| 1.12.2 | Forge |
-| 1.20.1 | Forge, Fabric |
-| 1.21.1 | Forge, Fabric, NeoForge |
-| 1.21.11 | Fabric, NeoForge |
-| 26.3 | Fabric, NeoForge |
+| 1.12.2-forge | done (verified) |
+| 1.20.1-fabric | done (verified) |
+| 1.21.1-fabric | done (verified) |
+| 1.21.11-fabric | done (verified) |
+| 1.20.1-forge | remaining |
+| 1.21.1-forge | remaining |
+| 1.21.1-neoforge | remaining |
+| 1.21.11-neoforge | remaining |
+| 26.3-fabric | remaining |
+| 26.3-neoforge | remaining |
 
-## Configuration
+## Remaining work
 
-`config/betterleafdrops.json` is created with defaults on first launch:
+Convert the remaining variants: copy the shared core (`DarknessRules`, `TTANTBConfig`,
+`SmokeLevelStorage`), write the variant's `TTANTBRuntime` + render hook, update its metadata,
+add it to the CI matrix.
 
-```json
-{
-  "schema_version": 1,
-  "enabled": true,
-  "defaults": {
-    "multipliers": {
-      "minecraft:stick": 1.0,
-      "minecraft:apple": 1.0,
-      "#saplings": 1.0
-    },
-    "allowed_drops": ["*"],
-    "apply_to": {
-      "player_break": true,
-      "natural_decay": true,
-      "explosion": false,
-      "other": false
-    },
-    "respect_silk_touch_and_shears": true
-  },
-  "rules": {
-    "minecraft:oak_leaves": {
-      "multipliers": { "minecraft:apple": 2.0 }
-    }
-  }
-}
-```
+Render hooks differ per version:
 
-- `multipliers` - 0 disables a drop, 2 doubles it, 1.5 means 1.5x on average
-  (stochastic rounding, never truncated down). `#saplings` matches every sapling.
-- `allowed_drops` - `*` allows everything vanilla produces; or list exact item ids
-  and `#saplings`.
-- `rules` - per-leaf overrides keyed by block id or tag (`#minecraft:leaves`).
-  Resolution: defaults, then matching tag rules in order, then the exact id.
-  Unspecified fields inherit.
-- Shears and silk touch are never touched: the leaf block itself is not transformed.
-
-## Architecture
-
-Each version folder is an independent Gradle project. The shared core
-(`LeafDropRules`, `LeafDropsConfig`) is pure Java with no Minecraft types; each
-variant only adapts its loader's loot pipeline:
-
-- 1.12.2 Forge - `HarvestDropsEvent`
-- 1.20.1/1.21.1/1.21.11/26.3 Fabric - Mixin on the loot-table generation path
-- modern Forge/NeoForge - Global Loot Modifier
+- Modern Fabric: mixin on `ModelBlockRenderer.tesselateBlock` - the method descriptor changes
+  between versions, check mappings.dev before editing.
+- 1.12.2 Forge: `ColorHandlerEvent.Block` with a per-position `IBlockColor`. Gotchas: `BlockColors`
+  keeps ONE handler per block (never register for vanilla-tinted blocks like grass/leaves), and
+  chunk meshes bake vertex colours so animating needs `world.markBlockRangeForRenderUpdate` near
+  fires (~1 Hz). Sugar cane is `Blocks.REEDS`, lily pad is `Blocks.WATERLILY`.
 
 ## Building
 
-All builds, tests and verification run **only on GitHub Actions** - never locally.
-See `GITHUB_ONLY_POLICY.md` in the parent workspace and `.github/workflows/build.yml`.
+Builds run only on GitHub Actions (`.github/workflows/build.yml`) - never locally.
+
+## Download
+
+Not published yet.
