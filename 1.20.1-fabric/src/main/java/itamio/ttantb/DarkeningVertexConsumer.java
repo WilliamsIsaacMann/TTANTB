@@ -13,7 +13,7 @@ public final class DarkeningVertexConsumer implements VertexConsumer {
     }
 
     @Override
-    public VertexConsumer vertex(float x, float y, float z) {
+    public VertexConsumer vertex(double x, double y, double z) {
         delegate.vertex(x, y, z);
         return this;
     }
