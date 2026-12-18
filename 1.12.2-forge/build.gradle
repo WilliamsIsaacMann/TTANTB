@@ -15,7 +15,7 @@ apply plugin: 'net.minecraftforge.gradle.forge'
 
 version = project.mod_version
 group = project.mod_group_id
-archivesBaseName = "betterleafdrops-1.12.2-forge"
+archivesBaseName = "ttantb-1.12.2-forge"
 
 sourceCompatibility = targetCompatibility = '1.8'
 compileJava {
