@@ -28,7 +28,7 @@ public final class TTANTBHandler {
             Blocks.DOUBLE_PLANT,
             Blocks.LEAVES,
             Blocks.VINE,
-            Blocks.LILY_PAD,
+            Blocks.WATERLILY,
             Blocks.REEDS,
             Blocks.WATER,
             Blocks.FLOWING_WATER,
