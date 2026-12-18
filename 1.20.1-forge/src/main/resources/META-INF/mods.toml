@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="betterleafdrops"
+version="1.0.0"
+displayName="Better Leaf Drops"
+logoFile="mod_icon.png"
+authors="Itamio"
+description='''Configurable multipliers for stick, apple and sapling drops from leaves, plus per-leaf-type rules for which leaves can drop what. Defaults to vanilla drops.'''
+
+[[dependencies.betterleafdrops]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.betterleafdrops]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

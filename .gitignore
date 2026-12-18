@@ -1,0 +1,13 @@
+build/
+.gradle/
+run/
+run-*/
+out/
+*.iml
+.idea/
+.vscode/
+local.properties
+.DS_Store
+*.log
+hb-result.txt
+cbbl-result.txt
