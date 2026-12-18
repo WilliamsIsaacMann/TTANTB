@@ -1,10 +1,10 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "itamio.betterleafdrops.mixin",
+  "package": "itamio.ttantb.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "LootTableMixin"
+  "client": [
+    "BlockModelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

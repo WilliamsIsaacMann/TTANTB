@@ -3,12 +3,12 @@ plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" }
 
 version = project.mod_version
 group = project.maven_group
-base { archivesName = "betterleafdrops-1.21.1-fabric" }
+base { archivesName = "ttantb-1.21.1-fabric" }
 
 repositories { }
 
 loom {
-    mods { "betterleafdrops" { sourceSet sourceSets.main } }
+    mods { "ttantb" { sourceSet sourceSets.main } }
 }
 
 dependencies {

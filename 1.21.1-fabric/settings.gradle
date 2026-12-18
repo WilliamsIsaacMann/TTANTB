@@ -6,4 +6,4 @@ pluginManagement {
   mavenCentral(); gradlePluginPortal()
  }
 }
-rootProject.name = 'betterleafdrops-1.21.1-fabric'
+rootProject.name = 'ttantb-1.21.1-fabric'
