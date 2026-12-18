@@ -37,7 +37,7 @@ class DarknessRulesTest {
         float first = storage.smokeAt(42L, probe, t0);
         assertEquals(0f, first, 1e-6);
         float later = storage.smokeAt(42L, probe, t0 + 1000L);
-        assertEquals(TTANTBConfig.risePerSecond(), later, 1e-4);
+        assertEquals(Math.min(1f, TTANTBConfig.risePerSecond()), later, 1e-4);
         probe.value = 0f;
         float decayed = storage.smokeAt(42L, probe, t0 + 2000L);
         assertEquals(later - TTANTBConfig.decayPerSecond(), decayed, 1e-4);
