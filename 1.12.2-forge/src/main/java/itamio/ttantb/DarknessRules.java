@@ -22,13 +22,20 @@ public final class DarknessRules {
         return new RawConfig();
     }
 
-    /** Darkening fraction in [0, maxDarkening] for a smoke level in [0, 1]. */
-    public static float darkening(float smokeLevel, float maxDarkening) {
-        if (smokeLevel <= 0f || maxDarkening <= 0f) {
+    /**
+     * Darkening fraction for a burnt level in [0, 1]. While burning, darkening
+     * grows linearly up to maxDarkening (70% by default), so a block that is
+     * almost fully burnt is already ~70% grey; once fully burnt (level 1) it is
+     * 100% black.
+     */
+    public static float darkening(float burntLevel, float maxDarkening) {
+        if (burntLevel <= 0f || maxDarkening <= 0f) {
             return 0f;
         }
-        float level = Math.min(1f, smokeLevel);
-        return Math.min(maxDarkening, level * maxDarkening);
+        if (burntLevel >= 1f) {
+            return 1f;
+        }
+        return Math.min(maxDarkening, burntLevel * maxDarkening);
     }
 
     /** Fire proximity intensity in [0, 1]: 1 at the fire, 0 at the radius. */

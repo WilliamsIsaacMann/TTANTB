@@ -10,8 +10,8 @@ class DarknessRulesTest {
     void darkeningScalesWithSmokeAndCapsAtMax() {
         assertEquals(0f, DarknessRules.darkening(0f, 0.7f), 1e-6);
         assertEquals(0.35f, DarknessRules.darkening(0.5f, 0.7f), 1e-6);
-        assertEquals(0.7f, DarknessRules.darkening(1f, 0.7f), 1e-6);
-        assertEquals(0.7f, DarknessRules.darkening(2f, 0.7f), 1e-6);
+        assertEquals(0.7f, DarknessRules.darkening(0.99f, 0.7f), 0.01);
+        assertEquals(1f, DarknessRules.darkening(1f, 0.7f), 1e-6);
         assertEquals(0f, DarknessRules.darkening(1f, 0f), 1e-6);
     }
 

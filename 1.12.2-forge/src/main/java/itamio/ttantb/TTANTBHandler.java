@@ -2,19 +2,42 @@ package itamio.ttantb;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.color.IBlockColor;
+import net.minecraft.init.Blocks;
 import net.minecraftforge.client.event.ColorHandlerEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 /**
- * Registers a per-position colour multiplier for every block so that smoke
- * darkens the block's pixels. Blocks whose vanilla colour handler claims a
- * tint index keep their vanilla tint there; every other quad is shaded.
+ * Registers a per-position colour multiplier for blocks so that burning
+ * darkens their pixels. BlockColors keeps ONE handler per block, so blocks
+ * that already have a vanilla tint (grass, leaves, water...) are skipped -
+ * registering for them would replace their colour and turn them grey.
  */
 @SideOnly(Side.CLIENT)
 public final class TTANTBHandler {
-    private static final IBlockColor SMOKE_COLOR = new IBlockColor() {
+    /** Blocks with vanilla colour handlers in 1.12.2 - never override those. */
+    private static final Set<Block> VANILLA_TINTED = new HashSet<>(Arrays.asList(
+            Blocks.GRASS,
+            Blocks.TALLGRASS,
+            Blocks.DOUBLE_PLANT,
+            Blocks.LEAVES,
+            Blocks.VINE,
+            Blocks.LILY_PAD,
+            Blocks.REEDS,
+            Blocks.WATER,
+            Blocks.FLOWING_WATER,
+            Blocks.REDSTONE_WIRE,
+            Blocks.PUMPKIN_STEM,
+            Blocks.MELON_STEM
+    ));
+
+    private static final IBlockColor BURN_COLOR = new IBlockColor() {
         @Override
         public int colorMultiplier(net.minecraft.block.state.IBlockState state,
                                    net.minecraft.world.IBlockAccess world,
@@ -34,7 +57,16 @@ public final class TTANTBHandler {
     @SubscribeEvent
     public void onBlockColors(ColorHandlerEvent.Block event) {
         for (Block block : Block.REGISTRY) {
-            event.getBlockColors().registerBlockColorHandler(SMOKE_COLOR, block);
+            if (!VANILLA_TINTED.contains(block)) {
+                event.getBlockColors().registerBlockColorHandler(BURN_COLOR, block);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) {
+            TTANTBRuntime.tick();
         }
     }
 }

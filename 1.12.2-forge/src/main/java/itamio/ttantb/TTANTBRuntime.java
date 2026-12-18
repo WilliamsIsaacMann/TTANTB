@@ -16,6 +16,7 @@ public final class TTANTBRuntime {
     private static List<BlockPos> firesInRange = new ArrayList<>();
     private static long firesScannedAt = 0L;
     private static long lastPruneAt = 0L;
+    private static long lastMeshRefreshAt = 0L;
 
     private TTANTBRuntime() {
     }
@@ -81,6 +82,33 @@ public final class TTANTBRuntime {
             }
         }
         firesInRange = fires;
+    }
+
+    /**
+     * Chunk meshes bake the colour into the vertex buffer, so the darkening
+     * only progresses when the affected chunks re-mesh. Once a second we ask
+     * the client to rebuild the area around every nearby fire.
+     */
+    public static void tick() {
+        if (!TTANTBConfig.enabled()) {
+            return;
+        }
+        World world = Minecraft.getMinecraft().world;
+        if (world == null) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - lastMeshRefreshAt < 1000L) {
+            return;
+        }
+        lastMeshRefreshAt = now;
+        refreshFires(world);
+        int r = (int) Math.ceil(TTANTBConfig.fireRadius()) + 1;
+        for (BlockPos fire : firesInRange) {
+            world.markBlockRangeForRenderUpdate(
+                    fire.add(-r, -r, -r),
+                    fire.add(r, r, r));
+        }
     }
 
     private static void prune(long now) {
