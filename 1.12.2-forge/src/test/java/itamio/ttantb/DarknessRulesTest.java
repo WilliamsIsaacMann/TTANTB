@@ -3,6 +3,7 @@ package itamio.ttantb;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DarknessRulesTest {
 
@@ -30,7 +31,7 @@ class DarknessRulesTest {
     }
 
     @Test
-    void smokeLevelsRiseTowardTargetAndDecayAway() {
+    void smokeLevelsBuildUpPastTheCurrentIntensityAndDecaySlowly() {
         SmokeLevelStorage storage = new SmokeLevelStorage();
         long t0 = 1_000_000L;
         StorageProbe probe = new StorageProbe(1f);
@@ -38,9 +39,26 @@ class DarknessRulesTest {
         assertEquals(0f, first, 1e-6);
         float later = storage.smokeAt(42L, probe, t0 + 1000L);
         assertEquals(Math.min(1f, TTANTBConfig.risePerSecond()), later, 1e-4);
+        // Weak fire keeps building up past its own intensity; the old model capped there.
+        probe.value = 0.2f;
+        float tenSeconds = storage.smokeAt(42L, probe, t0 + 11_000L);
+        assertTrue(tenSeconds > 0.2f);
         probe.value = 0f;
-        float decayed = storage.smokeAt(42L, probe, t0 + 2000L);
-        assertEquals(later - TTANTBConfig.decayPerSecond(), decayed, 1e-4);
+        float decayed = storage.smokeAt(42L, probe, t0 + 12_000L);
+        assertEquals(tenSeconds - TTANTBConfig.decayPerSecond(), decayed, 1e-4);
+    }
+
+    @Test
+    void pruneEvictsTheLeastBurntInsteadOfWipingEverything() {
+        SmokeLevelStorage storage = new SmokeLevelStorage();
+        long t0 = 1_000_000L;
+        storage.smokeAt(1L, new StorageProbe(1f), t0);
+        storage.smokeAt(1L, new StorageProbe(1f), t0 + 1000L);
+        storage.smokeAt(2L, new StorageProbe(0.5f), t0);
+        storage.smokeAt(2L, new StorageProbe(0.5f), t0 + 1000L);
+        storage.smokeAt(3L, new StorageProbe(0.2f), t0);
+        storage.prune(t0 + 1000L, 2);
+        assertEquals(2, storage.size());
     }
 
     private static final class StorageProbe implements SmokeLevelStorage.FireProbe {

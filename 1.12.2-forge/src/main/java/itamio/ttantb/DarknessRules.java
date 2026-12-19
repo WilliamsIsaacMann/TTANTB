@@ -9,8 +9,8 @@ public final class DarknessRules {
         public Boolean enabled = Boolean.TRUE;
         public Float max_darkening_percent = DEFAULT_MAX_DARKENING_PERCENT;
         public Float fire_radius = 3.5f;
-        public Float rise_per_second = 1.5f;
-        public Float decay_per_second = 0.4f;
+        public Float rise_per_second = 0.15f;
+        public Float decay_per_second = 0.02f;
         public Integer refresh_millis = 250;
         public Integer max_tracked_blocks = 200000;
     }
@@ -26,7 +26,8 @@ public final class DarknessRules {
      * Darkening fraction for a burnt level in [0, 1]. While burning, darkening
      * grows linearly up to maxDarkening (70% by default), so a block that is
      * almost fully burnt is already ~70% grey; once fully burnt (level 1) it is
-     * 100% black.
+     * 100% black. The level builds up over time while fire is nearby instead of
+     * being capped at the current fire intensity.
      */
     public static float darkening(float burntLevel, float maxDarkening) {
         if (burntLevel <= 0f || maxDarkening <= 0f) {

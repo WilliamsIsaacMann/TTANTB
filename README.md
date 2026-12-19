@@ -39,9 +39,11 @@ Render hooks differ per version:
 - Modern Fabric: mixin on `ModelBlockRenderer.tesselateBlock` - the method descriptor changes
   between versions, check mappings.dev before editing.
 - 1.12.2 Forge: `ColorHandlerEvent.Block` with a per-position `IBlockColor`. Gotchas: `BlockColors`
-  keeps ONE handler per block (never register for vanilla-tinted blocks like grass/leaves), and
-  chunk meshes bake vertex colours so animating needs `world.markBlockRangeForRenderUpdate` near
-  fires (~1 Hz). Sugar cane is `Blocks.REEDS`, lily pad is `Blocks.WATERLILY`.
+  keeps ONE handler per block, so for vanilla-tinted blocks (grass/leaves/water) the handler
+  reproduces the vanilla biome tint and multiplies it by the burn shade - skip only blocks whose
+  tint we do not reproduce (redstone wire, stems). Chunk meshes bake vertex colours so animating
+  needs `world.markBlockRangeForRenderUpdate` near fires (~1 Hz). Sugar cane is `Blocks.REEDS`,
+  lily pad is `Blocks.WATERLILY`.
 
 ## Building
 

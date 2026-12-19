@@ -44,12 +44,12 @@ public final class TTANTBConfig {
 
     public static float risePerSecond() {
         DarknessRules.RawConfig cfg = current;
-        return cfg.rise_per_second == null ? 1.5f : Math.max(0.01f, cfg.rise_per_second);
+        return cfg.rise_per_second == null ? 0.15f : Math.max(0.01f, cfg.rise_per_second);
     }
 
     public static float decayPerSecond() {
         DarknessRules.RawConfig cfg = current;
-        return cfg.decay_per_second == null ? 0.4f : Math.max(0f, cfg.decay_per_second);
+        return cfg.decay_per_second == null ? 0.02f : Math.max(0f, cfg.decay_per_second);
     }
 
     public static long refreshMillis() {
