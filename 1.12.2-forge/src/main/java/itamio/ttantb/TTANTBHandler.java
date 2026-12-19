@@ -100,13 +100,13 @@ public final class TTANTBHandler {
             return block == Blocks.GRASS ? 0x91BD59 : -1;
         }
         if (GRASS_TINTED.contains(block)) {
-            return net.minecraft.client.renderer.BiomeColors.getGrassColorAtPos(world, pos);
+            return net.minecraft.world.biome.BiomeColorHelper.getGrassColorAtPos(world, pos);
         }
         if (FOLIAGE_TINTED.contains(block)) {
-            return tintIndex == 0 ? net.minecraft.client.renderer.BiomeColors.getFoliageColorAtPos(world, pos) : -1;
+            return tintIndex == 0 ? net.minecraft.world.biome.BiomeColorHelper.getFoliageColorAtPos(world, pos) : -1;
         }
         if (WATER_TINTED.contains(block)) {
-            return net.minecraft.client.renderer.BiomeColors.getWaterColorAtPos(world, pos);
+            return net.minecraft.world.biome.BiomeColorHelper.getWaterColorAtPos(world, pos);
         }
         return -1;
     }
